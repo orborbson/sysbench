@@ -498,3 +498,15 @@ void lj_ir_rollback(jit_State *J, IRRef ref)
 #undef emitir
 
 #endif
+
+/* BENCHME_ARM_FP64 */
+#if defined(__arm__) && defined(__ARM_PCS_VFP) && LJ_HASFFI
+double __floatdidf(int64_t a) { return (double)a; }
+double __floatundidf(uint64_t a) { return (double)a; }
+float __floatdisf(int64_t a) { return (float)a; }
+float __floatundisf(uint64_t a) { return (float)a; }
+int64_t __fixdfdi(double a) { return (int64_t)a; }
+uint64_t __fixunsdfdi(double a) { return (uint64_t)a; }
+int64_t __fixsfdi(float a) { return (int64_t)a; }
+uint64_t __fixunssfdi(float a) { return (uint64_t)a; }
+#endif
