@@ -115,7 +115,8 @@ int cpu_execute_event(sb_event_t *r, int thread_id)
     if (l > t )
       n++; 
   }
-
+   
+  asm volatile("" : "+r"(n));
   return 0;
 }
 
